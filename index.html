@@ -73,6 +73,7 @@
         <li><a href="#story">Our Story</a></li>
         <li><a href="#travel">Travel</a></li>
         <li><a href="#dress-code">Dress Code</a></li>
+        <li><a href="#rsvp">RSVP</a></li>
         <li><a href="#faq">FAQ</a></li>
       </ul>
     </div>
@@ -291,6 +292,59 @@
             </div>
           </div>
         </div>
+      </div>
+    </section>
+
+    <section id="rsvp" class="section section-rsvp" aria-labelledby="rsvp-heading">
+      <div class="container">
+        <h2 id="rsvp-heading" class="section-title">RSVP</h2>
+        <div class="rsvp-envelope-wrapper">
+          <div
+            class="envelope"
+            id="envelope"
+            role="button"
+            tabindex="0"
+            aria-expanded="false"
+            aria-label="Open or close RSVP envelope"
+          >
+            <div class="envelope-body">
+              <div class="rsvp-card" id="rsvpCard">
+                <div class="rsvp-inner">
+                  <div class="rsvp-title emboss">ERIN &amp; JOEY</div>
+                  <div class="rsvp-date">January 9, 2027</div>
+                  <div class="rsvp-divider"></div>
+                  <form id="rsvp-form">
+                    <input
+                      id="rsvp-full-name"
+                      type="text"
+                      name="fullName"
+                      placeholder="Full Name"
+                      autocomplete="name"
+                      required
+                      aria-label="Full name"
+                    >
+                    <select id="rsvp-attend" name="attend" required aria-label="Will you attend?">
+                      <option value="">Will you attend?</option>
+                      <option value="accept">Joyfully Accept</option>
+                      <option value="decline">Regretfully Decline</option>
+                    </select>
+                    <input
+                      id="rsvp-guests"
+                      type="number"
+                      name="guests"
+                      placeholder="Number of Guests"
+                      min="1"
+                      aria-label="Number of guests"
+                    >
+                    <button type="submit">Send Response</button>
+                  </form>
+                </div>
+              </div>
+            </div>
+            <div class="envelope-flap"></div>
+          </div>
+        </div>
+        <p class="rsvp-envelope-hint">Click the envelope to open or close</p>
       </div>
     </section>
 
