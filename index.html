@@ -73,6 +73,7 @@
         <li><a href="#story">Our Story</a></li>
         <li><a href="#travel">Travel</a></li>
         <li><a href="#dress-code">Dress Code</a></li>
+        <li><a href="#rsvp">Rsvp</a></li>
         <li><a href="#faq">FAQ</a></li>
       </ul>
     </div>
@@ -291,6 +292,237 @@
             </div>
           </div>
         </div>
+      </div>
+    </section>
+
+    <section id="rsvp" class="section section-rsvp" aria-labelledby="rsvp-heading">
+      <div class="container">
+        <h2 id="rsvp-heading" class="section-title">Rsvp</h2>
+        <div class="rsvp-envelope-wrapper">
+          <div
+            class="envelope"
+            id="envelope"
+            role="button"
+            tabindex="0"
+            aria-expanded="false"
+            aria-label="Open or close RSVP envelope"
+          >
+            <div class="envelope-body">
+              <div class="rsvp-card" id="rsvpCard">
+                <div class="rsvp-inner">
+                  <div class="rsvp-title emboss">Erin &amp; Joey</div>
+                  <div class="rsvp-date">January 9, 2027</div>
+                  <div class="rsvp-divider"></div>
+                  <form id="rsvp-form">
+                    <div class="rsvp-guest-block">
+                      <input
+                        id="rsvp-guest-1"
+                        type="text"
+                        name="guest1"
+                        placeholder="Guest 1"
+                        autocomplete="name"
+                        required
+                        aria-label="Guest 1"
+                      >
+                      <fieldset id="rsvp-attend-guest-1" class="rsvp-attend-options">
+                        <legend class="rsvp-attend-legend">Will Guest 1 attend?</legend>
+                        <label class="rsvp-choice">
+                          <input type="radio" name="attend1" value="accept" required>
+                          <span>Joyfully Accept</span>
+                        </label>
+                        <label class="rsvp-choice">
+                          <input type="radio" name="attend1" value="decline" required>
+                          <span>Regretfully Decline</span>
+                        </label>
+                      </fieldset>
+                    </div>
+
+                    <div class="rsvp-guest-block">
+                      <input
+                        id="rsvp-guest-2"
+                        type="text"
+                        name="guest2"
+                        placeholder="Guest 2 (if applicable)"
+                        autocomplete="off"
+                        aria-label="Guest 2, if applicable"
+                      >
+                      <fieldset id="rsvp-attend-guest-2" class="rsvp-attend-options" hidden>
+                        <legend class="rsvp-attend-legend">Will Guest 2 attend?</legend>
+                        <label class="rsvp-choice">
+                          <input type="radio" name="attend2" value="accept" disabled>
+                          <span>Joyfully Accept</span>
+                        </label>
+                        <label class="rsvp-choice">
+                          <input type="radio" name="attend2" value="decline" disabled>
+                          <span>Regretfully Decline</span>
+                        </label>
+                      </fieldset>
+                    </div>
+
+                    <div id="rsvp-dinner-guest-1" class="rsvp-dinner" hidden>
+                      <h3 class="rsvp-dinner-heading">Dinner Selection</h3>
+                      <p class="rsvp-dinner-for" data-dinner-guest-label="1" hidden></p>
+                      <p class="rsvp-dinner-intro">
+                        Dinner will feature family-style appetizers and sides. Please select your main entrée.
+                      </p>
+                      <fieldset class="rsvp-dinner-options">
+                        <legend class="visually-hidden">Guest 1 entrée</legend>
+                        <label class="rsvp-entree">
+                          <input type="radio" name="dinner1" value="prime-beef-filet" disabled>
+                          <span class="rsvp-entree-body">
+                            <span class="rsvp-entree-name">Prime Beef Filet</span>
+                            <span class="rsvp-entree-desc">Sweet potato purée, brown butter, vermouth-poached pear and sauce diable</span>
+                          </span>
+                        </label>
+                        <label class="rsvp-entree">
+                          <input type="radio" name="dinner1" value="braised-short-rib" disabled>
+                          <span class="rsvp-entree-body">
+                            <span class="rsvp-entree-name">Braised Short Rib</span>
+                            <span class="rsvp-entree-desc">Butternut squash purée, sweet miso glaze and pickled vegetable salad</span>
+                          </span>
+                        </label>
+                        <label class="rsvp-entree">
+                          <input type="radio" name="dinner1" value="pan-seared-totoaba" disabled>
+                          <span class="rsvp-entree-body">
+                            <span class="rsvp-entree-name">Pan-Seared Totoaba</span>
+                            <span class="rsvp-entree-desc">White wine sauce and whipped potatoes</span>
+                          </span>
+                        </label>
+                      </fieldset>
+                    </div>
+
+                    <div id="rsvp-allergies-guest-1" class="rsvp-followup" hidden>
+                      <h3 class="rsvp-dinner-heading">Food Allergies &amp; Dietary Restrictions</h3>
+                      <p class="rsvp-dinner-for" data-allergies-guest-label="1" hidden></p>
+                      <p class="rsvp-dinner-intro">
+                        Please let us know if you have any food allergies or dietary restrictions. If none, please enter “None.”
+                      </p>
+                      <label class="visually-hidden" for="rsvp-allergies-1">Guest 1 food allergies and dietary restrictions</label>
+                      <textarea
+                        id="rsvp-allergies-1"
+                        name="allergies1"
+                        rows="3"
+                        placeholder="None"
+                        disabled
+                      >None</textarea>
+                    </div>
+
+                    <div id="rsvp-dinner-guest-2" class="rsvp-dinner" hidden>
+                      <h3 class="rsvp-dinner-heading">Dinner Selection</h3>
+                      <p class="rsvp-dinner-for" data-dinner-guest-label="2"></p>
+                      <p class="rsvp-dinner-intro">
+                        Dinner will feature family-style appetizers and sides. Please select your main entrée.
+                      </p>
+                      <fieldset class="rsvp-dinner-options">
+                        <legend class="visually-hidden">Guest 2 entrée</legend>
+                        <label class="rsvp-entree">
+                          <input type="radio" name="dinner2" value="prime-beef-filet" disabled>
+                          <span class="rsvp-entree-body">
+                            <span class="rsvp-entree-name">Prime Beef Filet</span>
+                            <span class="rsvp-entree-desc">Sweet potato purée, brown butter, vermouth-poached pear and sauce diable</span>
+                          </span>
+                        </label>
+                        <label class="rsvp-entree">
+                          <input type="radio" name="dinner2" value="braised-short-rib" disabled>
+                          <span class="rsvp-entree-body">
+                            <span class="rsvp-entree-name">Braised Short Rib</span>
+                            <span class="rsvp-entree-desc">Butternut squash purée, sweet miso glaze and pickled vegetable salad</span>
+                          </span>
+                        </label>
+                        <label class="rsvp-entree">
+                          <input type="radio" name="dinner2" value="pan-seared-totoaba" disabled>
+                          <span class="rsvp-entree-body">
+                            <span class="rsvp-entree-name">Pan-Seared Totoaba</span>
+                            <span class="rsvp-entree-desc">White wine sauce and whipped potatoes</span>
+                          </span>
+                        </label>
+                      </fieldset>
+                    </div>
+
+                    <div id="rsvp-allergies-guest-2" class="rsvp-followup" hidden>
+                      <h3 class="rsvp-dinner-heading">Food Allergies &amp; Dietary Restrictions</h3>
+                      <p class="rsvp-dinner-for" data-allergies-guest-label="2"></p>
+                      <p class="rsvp-dinner-intro">
+                        Please let us know if you have any food allergies or dietary restrictions. If none, please enter “None.”
+                      </p>
+                      <label class="visually-hidden" for="rsvp-allergies-2">Guest 2 food allergies and dietary restrictions</label>
+                      <textarea
+                        id="rsvp-allergies-2"
+                        name="allergies2"
+                        rows="3"
+                        placeholder="None"
+                        disabled
+                      >None</textarea>
+                    </div>
+
+                    <div id="rsvp-travel" class="rsvp-followup" hidden>
+                      <h3 class="rsvp-dinner-heading">Travel Plans</h3>
+                      <p class="rsvp-dinner-intro">
+                        Will you be staying at Esperanza during the wedding weekend?
+                      </p>
+                      <fieldset class="rsvp-choice-options">
+                        <legend class="visually-hidden">Staying at Esperanza</legend>
+                        <label class="rsvp-choice">
+                          <input type="radio" name="esperanzaStay" value="yes" disabled>
+                          <span>Yes</span>
+                        </label>
+                        <label class="rsvp-choice">
+                          <input type="radio" name="esperanzaStay" value="no" disabled>
+                          <span>No</span>
+                        </label>
+                        <label class="rsvp-choice">
+                          <input type="radio" name="esperanzaStay" value="not-sure" disabled>
+                          <span>Not Sure Yet</span>
+                        </label>
+                      </fieldset>
+                    </div>
+
+                    <div id="rsvp-contact" class="rsvp-followup">
+                      <h3 class="rsvp-dinner-heading">Contact Information</h3>
+                      <p class="rsvp-dinner-intro">
+                        We’ll use this information only to share important wedding updates leading up to the celebration.
+                      </p>
+                      <div class="rsvp-field">
+                        <label for="rsvp-email">Email Address</label>
+                        <input
+                          id="rsvp-email"
+                          type="email"
+                          name="email"
+                          autocomplete="email"
+                          placeholder="name@example.com"
+                          required
+                        >
+                      </div>
+                      <div class="rsvp-field" id="rsvp-phone-field" hidden>
+                        <label for="rsvp-phone">Mobile Phone Number</label>
+                        <input
+                          id="rsvp-phone"
+                          type="tel"
+                          name="phone"
+                          autocomplete="tel-national"
+                          inputmode="tel"
+                          placeholder="(555) 555-5555"
+                          disabled
+                          aria-describedby="rsvp-phone-hint"
+                        >
+                        <p id="rsvp-phone-hint" class="rsvp-field-hint">US phone numbers only</p>
+                      </div>
+                    </div>
+
+                    <button type="submit">Send Response</button>
+                    <p id="rsvp-status" class="rsvp-status" role="status" aria-live="polite" hidden></p>
+                  </form>
+                </div>
+              </div>
+            </div>
+            <div class="envelope-flap"></div>
+          </div>
+        </div>
+        <div id="rsvp-submitted-panel" class="rsvp-submitted-panel" hidden>
+          <h3 id="rsvp-submitted-heading" class="rsvp-submitted-heading">Rsvp Received</h3>
+          <p id="rsvp-submitted-message" class="rsvp-submitted-message"></p>
+        </div>
+        <p class="rsvp-envelope-hint" id="rsvp-envelope-hint">Click the envelope to open or close</p>
       </div>
     </section>
 
