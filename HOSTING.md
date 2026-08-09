@@ -99,13 +99,41 @@ Your registrar’s “DNS” or “Nameservers” section is where you add those
 
 ## RSVP and forms
 
-The current RSVP section is a placeholder. To collect responses:
+RSVPs from the site envelope form are saved to a **Google Sheet** via a Google Apps Script web app. Your custom form UI stays on the wedding site; each submission appends a row to the spreadsheet.
 
-1. **Google Forms** – Create a form, add questions (name, email, number attending, etc.), then either:
-   - Link the “Send RSVP” button to the form URL, or  
-   - Use the form’s embed code in place of the current form (paste into `index.html` in a new section).
-2. **Wedding platforms** – Zola, The Knot, Joy, etc. often provide an RSVP page. Link your button to that page.
-3. **Typeform / Tally** – Build a form and link the button to it.
+### One-time setup
+
+1. Create a Google Sheet (e.g. “Wedding RSVPs”).
+2. Rename the first tab to **`RSVPs`**.
+3. In row 1, add these headers (A–H):
+
+   `Submitted At | Guest | Attendance | Dinner | Allergies | Esperanza Stay | Email | Phone`
+
+   Each guest is saved as their own row. A two-person RSVP creates two rows that share the same submitted time and contact details.
+
+4. **Extensions → Apps Script**. Delete any boilerplate, paste the contents of **`rsvp-apps-script.gs`** from this repo, then Save.
+5. **Deploy → New deployment**
+   - Type: **Web app**
+   - Execute as: **Me**
+   - Who has access: **Anyone** (not “Only myself” — otherwise the Sheet stays empty and the URL shows Access Denied)
+6. Authorize the app when Google asks (choose your account → Advanced → Go to … → Allow).
+7. **Test the URL:** open the Web App URL in an **incognito** window. You should see JSON like `{"result":"ok",...}`. If you see **Access Denied**, edit the deployment and set **Anyone** again, then save a new version.
+8. Copy the **Web app URL**.
+9. In **`script.js`**, set:
+
+   ```js
+   const RSVP_GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/YOUR_DEPLOYMENT_ID/exec';
+   ```
+
+10. Reload the local site, open the RSVP envelope, submit a test response, and confirm a new row appears in the Sheet.
+
+If the URL is empty, the form shows a setup message instead of saving.
+
+### Notes
+
+- **Who has access: Anyone** only means the web app URL can receive posts. Guests still cannot open or edit your spreadsheet unless you share it.
+- After editing the Apps Script, use **Deploy → Manage deployments → Edit (pencil) → New version** so the live URL picks up changes.
+- Declines still save Guest 1 + attendance; acceptances include dinner, allergies, travel, and contact fields.
 
 ---
 
