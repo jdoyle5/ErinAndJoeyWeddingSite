@@ -7,6 +7,18 @@ const SITE_ACCESS_STORAGE_KEY = 'erinjoey_wedding_site_access_v1';
 const SITE_ACCESS_COOKIE = `${SITE_ACCESS_STORAGE_KEY}=1`;
 const SITE_ACCESS_PASSWORD = '01/09/2027';
 
+(function forceScrollTopOnLoad() {
+  if ('scrollRestoration' in history) {
+    history.scrollRestoration = 'manual';
+  }
+  const jumpTop = () => window.scrollTo(0, 0);
+  jumpTop();
+  window.addEventListener('load', jumpTop);
+  window.addEventListener('pageshow', (e) => {
+    if (e.persisted) jumpTop();
+  });
+})();
+
 function siteGateHasCookieAccess() {
   return document.cookie.split(';').some((c) => c.trim() === SITE_ACCESS_COOKIE);
 }
