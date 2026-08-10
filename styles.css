@@ -2028,10 +2028,12 @@ body:has(.hero.hero--media-ready) .nav {
 
 .section-rsvp .rsvp-submitted-message {
   margin: 0;
-  font-family: var(--font-body);
-  font-size: calc(0.95rem * var(--rsvp-scale));
-  line-height: 1.45;
-  color: var(--taupe);
+  font-family: var(--font-story-body);
+  font-size: 18px;
+  font-weight: 400;
+  letter-spacing: normal;
+  line-height: 1.8;
+  color: var(--taupe-light);
 }
 
 .section-rsvp.is-submitted .rsvp-envelope-hint {
