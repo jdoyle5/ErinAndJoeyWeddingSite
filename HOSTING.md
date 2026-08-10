@@ -109,7 +109,7 @@ RSVPs from the site envelope form are saved to a **Google Sheet** via a Google A
 
    `Submitted At | Guest | Attendance | Dinner | Allergies | Esperanza Stay | Email | Phone`
 
-   Each guest is saved as their own row. A two-person RSVP creates two rows that share the same submitted time and contact details.
+   Each guest is saved as their own row. A two-person RSVP creates two rows that share the same submitted time; each row stores that guest’s own email and phone when contact is collected.
 
 4. **Extensions → Apps Script**. Delete any boilerplate, paste the contents of **`rsvp-apps-script.gs`** from this repo, then Save.
 5. **Deploy → New deployment**
@@ -133,7 +133,7 @@ If the URL is empty, the form shows a setup message instead of saving.
 
 - **Who has access: Anyone** only means the web app URL can receive posts. Guests still cannot open or edit your spreadsheet unless you share it.
 - After editing the Apps Script, use **Deploy → Manage deployments → Edit (pencil) → New version** so the live URL picks up changes.
-- Declines still save Guest 1 + attendance; acceptances include dinner, allergies, travel, and contact fields.
+- Declines still save Guest 1 + attendance (and Guest 2 if named); acceptances include dinner, allergies, travel, and per-guest contact fields. If everyone declines, contact fields are skipped.
 
 ---
 
