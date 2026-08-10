@@ -150,7 +150,7 @@ if (navToggle && navLinks) {
 
 // Paste your Google Apps Script Web App URL here after deploying (see rsvp-apps-script.gs / HOSTING.md)
 const RSVP_GOOGLE_SCRIPT_URL =
-  'https://script.google.com/macros/s/AKfycbwVIwwJiA9mRp3Gt1Adu2x4zyyH8zbuOtIyWEr7N1pQ1XixQGNgdLHB_R3X19vMkST8Hg/exec';
+  'https://script.google.com/macros/s/AKfycbzCYXCxlnYfj4IckyNvhQ9Yi0hxICWPtmSd2autjNDw1HGoj50NRfMXtFbnoIt98ZunmQ/exec';
 const RSVP_SUBMITTED_STORAGE_KEY = 'erinjoey_rsvp_submitted_v1';
 
 // RSVP envelope (toggle open / close)
@@ -194,9 +194,12 @@ if (rsvpForm) {
   const allergiesNotes2 = document.getElementById('rsvp-allergies-2');
   const travelSection = document.getElementById('rsvp-travel');
   const contactSection = document.getElementById('rsvp-contact');
-  const phoneField = document.getElementById('rsvp-phone-field');
+  const contactGuest1 = document.getElementById('rsvp-contact-guest-1');
+  const contactGuest2 = document.getElementById('rsvp-contact-guest-2');
   const emailInput = document.getElementById('rsvp-email');
   const phoneInput = document.getElementById('rsvp-phone');
+  const emailInput2 = document.getElementById('rsvp-email-2');
+  const phoneInput2 = document.getElementById('rsvp-phone-2');
   const submitButton = rsvpForm.querySelector('button[type="submit"]');
   const statusEl = document.getElementById('rsvp-status');
   const submittedPanel = document.getElementById('rsvp-submitted-panel');
@@ -204,7 +207,7 @@ if (rsvpForm) {
   const submittedMessage = document.getElementById('rsvp-submitted-message');
 
   const RSVP_ACCEPT_MESSAGE =
-    'Let’s go! We can’t wait to celebrate with you in Cabo!';
+    'We can’t wait to celebrate with you in Cabo!';
   const RSVP_DECLINE_MESSAGE =
     'Thank you for letting us know! Although we’re sad you won’t be able to celebrate with us, we’re grateful for your love and well wishes.';
 
@@ -294,11 +297,7 @@ if (rsvpForm) {
     if (!notes) return;
     notes.disabled = !active;
     notes.required = false;
-    if (!active) {
-      notes.value = 'None';
-    } else if (!notes.value.trim()) {
-      notes.value = 'None';
-    }
+    if (!active) notes.value = '';
   }
 
   function hasCheckedRadio(name) {
@@ -334,10 +333,10 @@ if (rsvpForm) {
     return `(${digits.slice(0, 3)}) ${digits.slice(3, 6)}-${digits.slice(6)}`;
   }
 
-  function formatPhoneInputField() {
-    if (!phoneInput || phoneInput.disabled) return;
-    const previous = phoneInput.value;
-    const selectionStart = phoneInput.selectionStart ?? previous.length;
+  function formatPhoneInputField(input) {
+    if (!input || input.disabled) return;
+    const previous = input.value;
+    const selectionStart = input.selectionStart ?? previous.length;
     const digitsBeforeCursor = previous.slice(0, selectionStart).replace(/\D/g, '').length;
     const leadingCountryDigit =
       previous.replace(/\D/g, '').length >= 11 && previous.replace(/\D/g, '').startsWith('1')
@@ -346,7 +345,7 @@ if (rsvpForm) {
     const targetDigits = Math.max(digitsBeforeCursor - leadingCountryDigit, 0);
 
     const formatted = formatUsPhoneDisplay(previous);
-    phoneInput.value = formatted;
+    input.value = formatted;
 
     let pos = formatted.length;
     let seen = 0;
@@ -359,20 +358,20 @@ if (rsvpForm) {
         }
       }
     }
-    phoneInput.setSelectionRange(pos, pos);
+    input.setSelectionRange(pos, pos);
   }
 
-  function syncPhoneValidity() {
-    if (!phoneInput) return true;
-    if (phoneInput.disabled) {
-      phoneInput.setCustomValidity('');
+  function syncPhoneValidity(input) {
+    if (!input) return true;
+    if (input.disabled) {
+      input.setCustomValidity('');
       return true;
     }
-    if (!isValidUsPhone(phoneInput.value)) {
-      phoneInput.setCustomValidity('Please enter a valid US phone number.');
+    if (!isValidUsPhone(input.value)) {
+      input.setCustomValidity('Please enter a valid US phone number.');
       return false;
     }
-    phoneInput.setCustomValidity('');
+    input.setCustomValidity('');
     return true;
   }
 
@@ -399,13 +398,17 @@ if (rsvpForm) {
     if (guest1Accepts && !hasCheckedRadio('dinner1')) return false;
     if (guest2Accepts && !hasCheckedRadio('dinner2')) return false;
 
-    if (!isFilled(emailInput) || !emailInput.checkValidity()) return false;
-
     if (anyoneAccepts) {
       if (!hasCheckedRadio('esperanzaStay')) return false;
-      if (!syncPhoneValidity()) return false;
-    } else if (phoneInput) {
-      phoneInput.setCustomValidity('');
+      if (!isFilled(emailInput) || !emailInput.checkValidity()) return false;
+      if (!syncPhoneValidity(phoneInput)) return false;
+      if (hasGuest2) {
+        if (!isFilled(emailInput2) || !emailInput2.checkValidity()) return false;
+        if (!syncPhoneValidity(phoneInput2)) return false;
+      }
+    } else {
+      if (phoneInput) phoneInput.setCustomValidity('');
+      if (phoneInput2) phoneInput2.setCustomValidity('');
     }
 
     return true;
@@ -447,8 +450,10 @@ if (rsvpForm) {
       allergies1: guest1Accepts ? allergiesNotes1?.value.trim() || 'None' : '',
       allergies2: guest2Accepts ? allergiesNotes2?.value.trim() || 'None' : '',
       esperanzaStay: anyoneAccepts ? radioValue('esperanzaStay') : '',
-      email: emailInput?.value.trim() || '',
-      phone: anyoneAccepts ? phoneInput?.value.trim() || '' : ''
+      email: anyoneAccepts ? emailInput?.value.trim() || '' : '',
+      phone: anyoneAccepts ? phoneInput?.value.trim() || '' : '',
+      email2: anyoneAccepts && hasGuest2 ? emailInput2?.value.trim() || '' : '',
+      phone2: anyoneAccepts && hasGuest2 ? phoneInput2?.value.trim() || '' : ''
     };
   }
 
@@ -481,20 +486,29 @@ if (rsvpForm) {
     setAllergiesSectionActive(allergiesGuest2, allergiesNotes2, guest2Accepts);
     setRadioGroupActive(travelSection, anyoneAccepts);
 
-    if (contactSection) contactSection.hidden = false;
-    if (emailInput) {
-      emailInput.disabled = false;
-      emailInput.required = true;
-    }
-    if (phoneField) phoneField.hidden = !anyoneAccepts;
-    setTextControlActive(phoneInput, anyoneAccepts);
-    syncPhoneValidity();
+    const showContact = anyoneAccepts;
+    const showGuest2Contact = showContact && hasGuest2;
+
+    if (contactSection) contactSection.hidden = !showContact;
+    if (contactGuest1) contactGuest1.hidden = !showContact;
+    if (contactGuest2) contactGuest2.hidden = !showGuest2Contact;
+
+    setTextControlActive(emailInput, showContact);
+    setTextControlActive(phoneInput, showContact);
+    setTextControlActive(emailInput2, showGuest2Contact);
+    setTextControlActive(phoneInput2, showGuest2Contact);
+    syncPhoneValidity(phoneInput);
+    syncPhoneValidity(phoneInput2);
 
     updateGuestLabels(dinnerGuest1, 'data-dinner-guest-label="1"', guest1Accepts && (labelBoth || hasGuest2), guest1Name);
     updateGuestLabels(allergiesGuest1, 'data-allergies-guest-label="1"', guest1Accepts && (labelBoth || hasGuest2), guest1Name);
+    updateGuestLabels(contactGuest1, 'data-contact-guest-label="1"', showContact && showGuest2Contact, guest1Name);
     if (guest2Accepts) {
       updateGuestLabels(dinnerGuest2, 'data-dinner-guest-label="2"', true, guest2Name || 'Guest 2');
       updateGuestLabels(allergiesGuest2, 'data-allergies-guest-label="2"', true, guest2Name || 'Guest 2');
+    }
+    if (showGuest2Contact) {
+      updateGuestLabels(contactGuest2, 'data-contact-guest-label="2"', true, guest2Name || 'Guest 2');
     }
 
     document.getElementById('rsvpCard')?.classList.toggle(
@@ -510,8 +524,13 @@ if (rsvpForm) {
     guest1Input?.addEventListener('input', updateRsvpFollowups);
     guest2Input?.addEventListener('input', updateRsvpFollowups);
     phoneInput?.addEventListener('input', () => {
-      formatPhoneInputField();
-      syncPhoneValidity();
+      formatPhoneInputField(phoneInput);
+      syncPhoneValidity(phoneInput);
+      updateSubmitState();
+    });
+    phoneInput2?.addEventListener('input', () => {
+      formatPhoneInputField(phoneInput2);
+      syncPhoneValidity(phoneInput2);
       updateSubmitState();
     });
     rsvpForm.addEventListener('input', updateSubmitState);

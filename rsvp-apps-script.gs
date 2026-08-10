@@ -1,8 +1,8 @@
 /**
  * Google Apps Script for Erin & Joey wedding RSVPs.
  *
- * VERSION: 2026-08-08-dup-v2
- * Open the Web App URL in a browser — you should see "dup-v2" in the JSON.
+ * VERSION: 2026-08-10-contact-v3
+ * Open the Web App URL in a browser — you should see "contact-v3" in the JSON.
  * If you don't, you still need: Deploy → Manage deployments → pencil → New version → Deploy
  *
  * Each guest is saved as their own row.
@@ -17,7 +17,7 @@
  */
 
 var SHEET_NAME = 'RSVPs';
-var SCRIPT_VERSION = '2026-08-08-dup-v2';
+var SCRIPT_VERSION = '2026-08-10-contact-v3';
 var COL_GUEST = 2; // B
 var COL_EMAIL = 7; // G
 var COL_PHONE = 8; // H
@@ -77,12 +77,22 @@ function normalizePhone_(value) {
   return digits;
 }
 
-function findDuplicate_(sheet, email, phone, guestNames) {
+function findDuplicate_(sheet, emails, phones, guestNames) {
   var lastRow = sheet.getLastRow();
   if (lastRow < 2) return null;
 
-  var emailNorm = normalize_(email);
-  var phoneNorm = normalizePhone_(phone);
+  var emailSet = {};
+  (emails || []).forEach(function (email) {
+    var n = normalize_(email);
+    if (n) emailSet[n] = true;
+  });
+
+  var phoneSet = {};
+  (phones || []).forEach(function (phone) {
+    var n = normalizePhone_(phone);
+    if (n && n.length >= 10) phoneSet[n] = true;
+  });
+
   var guestSet = {};
   (guestNames || []).forEach(function (name) {
     var n = normalize_(name);
@@ -95,10 +105,10 @@ function findDuplicate_(sheet, email, phone, guestNames) {
     var existingEmail = normalize_(values[i][COL_EMAIL - 1]);
     var existingPhone = normalizePhone_(values[i][COL_PHONE - 1]);
 
-    if (emailNorm && existingEmail && existingEmail === emailNorm) {
+    if (existingEmail && emailSet[existingEmail]) {
       return 'An RSVP has already been received for this email address.';
     }
-    if (phoneNorm && phoneNorm.length >= 10 && existingPhone && existingPhone === phoneNorm) {
+    if (existingPhone && existingPhone.length >= 10 && phoneSet[existingPhone]) {
       return 'An RSVP has already been received for this phone number.';
     }
     if (existingGuest && guestSet[existingGuest]) {
@@ -123,13 +133,23 @@ function doPost(e) {
     var sheet = getRsvpSheet_();
     var submittedAt = new Date();
     var esperanzaStay = data.esperanzaStay || '';
-    var email = data.email || '';
-    var phone = data.phone || '';
+    var email1 = data.email || '';
+    var phone1 = data.phone || '';
+    var email2 = data.email2 || '';
+    var phone2 = data.phone2 || '';
+    var anyoneAccepts = data.attend1 === 'accept' || data.attend2 === 'accept';
 
-    if (!normalize_(email)) {
+    if (anyoneAccepts && !normalize_(email1)) {
       return jsonOutput_({
         result: 'error',
         message: 'Email is required.'
+      });
+    }
+
+    if (anyoneAccepts && data.guest2 && !normalize_(email2)) {
+      return jsonOutput_({
+        result: 'error',
+        message: 'Guest 2 email is required.'
       });
     }
 
@@ -140,7 +160,9 @@ function doPost(e) {
         name: data.guest1,
         attendance: attendanceLabel_(data.attend1),
         dinner: data.attend1 === 'accept' ? dinnerLabel_(data.dinner1) : '',
-        allergies: data.attend1 === 'accept' ? (data.allergies1 || 'None') : ''
+        allergies: data.attend1 === 'accept' ? (data.allergies1 || 'None') : '',
+        email: anyoneAccepts ? email1 : '',
+        phone: anyoneAccepts ? phone1 : ''
       });
     }
 
@@ -149,7 +171,9 @@ function doPost(e) {
         name: data.guest2,
         attendance: attendanceLabel_(data.attend2),
         dinner: data.attend2 === 'accept' ? dinnerLabel_(data.dinner2) : '',
-        allergies: data.attend2 === 'accept' ? (data.allergies2 || 'None') : ''
+        allergies: data.attend2 === 'accept' ? (data.allergies2 || 'None') : '',
+        email: anyoneAccepts ? email2 : '',
+        phone: anyoneAccepts ? phone2 : ''
       });
     }
 
@@ -162,8 +186,8 @@ function doPost(e) {
 
     var duplicateMessage = findDuplicate_(
       sheet,
-      email,
-      phone,
+      guests.map(function (g) { return g.email; }),
+      guests.map(function (g) { return g.phone; }),
       guests.map(function (g) { return g.name; })
     );
     if (duplicateMessage) {
@@ -182,8 +206,8 @@ function doPost(e) {
         guest.dinner,
         guest.allergies,
         esperanzaStay,
-        email,
-        phone
+        guest.email,
+        guest.phone
       ]);
     });
 
