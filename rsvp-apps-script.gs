@@ -1,13 +1,13 @@
 /**
  * Google Apps Script for Erin & Joey wedding RSVPs.
  *
- * VERSION: 2026-08-10-contact-v3
- * Open the Web App URL in a browser — you should see "contact-v3" in the JSON.
+ * VERSION: 2026-08-10-allow-dup-v4
+ * Open the Web App URL in a browser — you should see "allow-dup-v4" in the JSON.
  * If you don't, you still need: Deploy → Manage deployments → pencil → New version → Deploy
  *
  * Each guest is saved as their own row.
- * Duplicate submissions are blocked if the same email, phone, OR guest name
- * already appears in the sheet.
+ * Repeat submissions with the same name, email, or phone are allowed
+ * and append additional rows.
  *
  * Sheet tab name: RSVPs
  * Header row (A1:H1):
@@ -17,10 +17,7 @@
  */
 
 var SHEET_NAME = 'RSVPs';
-var SCRIPT_VERSION = '2026-08-10-contact-v3';
-var COL_GUEST = 2; // B
-var COL_EMAIL = 7; // G
-var COL_PHONE = 8; // H
+var SCRIPT_VERSION = '2026-08-10-allow-dup-v4';
 
 function getRsvpSheet_() {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
@@ -67,55 +64,6 @@ function dinnerLabel_(value) {
 
 function normalize_(value) {
   return String(value || '').toLowerCase().trim();
-}
-
-function normalizePhone_(value) {
-  var digits = String(value || '').replace(/\D/g, '');
-  if (digits.length === 11 && digits.charAt(0) === '1') {
-    digits = digits.substring(1);
-  }
-  return digits;
-}
-
-function findDuplicate_(sheet, emails, phones, guestNames) {
-  var lastRow = sheet.getLastRow();
-  if (lastRow < 2) return null;
-
-  var emailSet = {};
-  (emails || []).forEach(function (email) {
-    var n = normalize_(email);
-    if (n) emailSet[n] = true;
-  });
-
-  var phoneSet = {};
-  (phones || []).forEach(function (phone) {
-    var n = normalizePhone_(phone);
-    if (n && n.length >= 10) phoneSet[n] = true;
-  });
-
-  var guestSet = {};
-  (guestNames || []).forEach(function (name) {
-    var n = normalize_(name);
-    if (n) guestSet[n] = true;
-  });
-
-  var values = sheet.getRange(2, 1, lastRow, 8).getDisplayValues();
-  for (var i = 0; i < values.length; i++) {
-    var existingGuest = normalize_(values[i][COL_GUEST - 1]);
-    var existingEmail = normalize_(values[i][COL_EMAIL - 1]);
-    var existingPhone = normalizePhone_(values[i][COL_PHONE - 1]);
-
-    if (existingEmail && emailSet[existingEmail]) {
-      return 'An RSVP has already been received for this email address.';
-    }
-    if (existingPhone && existingPhone.length >= 10 && phoneSet[existingPhone]) {
-      return 'An RSVP has already been received for this phone number.';
-    }
-    if (existingGuest && guestSet[existingGuest]) {
-      return 'An RSVP has already been received for guest "' + values[i][COL_GUEST - 1] + '".';
-    }
-  }
-  return null;
 }
 
 function jsonOutput_(obj) {
@@ -181,20 +129,6 @@ function doPost(e) {
       return jsonOutput_({
         result: 'error',
         message: 'No guest names were provided.'
-      });
-    }
-
-    var duplicateMessage = findDuplicate_(
-      sheet,
-      guests.map(function (g) { return g.email; }),
-      guests.map(function (g) { return g.phone; }),
-      guests.map(function (g) { return g.name; })
-    );
-    if (duplicateMessage) {
-      return jsonOutput_({
-        result: 'error',
-        code: 'duplicate',
-        message: duplicateMessage
       });
     }
 

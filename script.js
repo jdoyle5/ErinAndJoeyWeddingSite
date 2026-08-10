@@ -162,7 +162,7 @@ if (navToggle && navLinks) {
 
 // Paste your Google Apps Script Web App URL here after deploying (see rsvp-apps-script.gs / HOSTING.md)
 const RSVP_GOOGLE_SCRIPT_URL =
-  'https://script.google.com/macros/s/AKfycbzCYXCxlnYfj4IckyNvhQ9Yi0hxICWPtmSd2autjNDw1HGoj50NRfMXtFbnoIt98ZunmQ/exec';
+  'https://script.google.com/macros/s/AKfycbwFbievLIl_rr3Cq2xks3R8BOM6N5Y7g133Vr_OTkkIhMjcwCKiTDbBRoV4vnmlLu1u/exec';
 const RSVP_SUBMITTED_STORAGE_KEY = 'erinjoey_rsvp_submitted_v1';
 
 // RSVP envelope (toggle open / close)
@@ -604,15 +604,8 @@ if (rsvpForm) {
         markSubmissionComplete(payload.email, partyAcceptedFromPayload(payload));
         showAlreadySubmittedState(partyAcceptedFromPayload(payload));
       } catch (err) {
-        if (err && err.code === 'duplicate') {
-          markSubmissionComplete(payload.email, partyAcceptedFromPayload(payload));
-          showAlreadySubmittedState(partyAcceptedFromPayload(payload));
-          return;
-        }
         setStatus(
-          (err?.message || '').toLowerCase().includes('already')
-            ? err.message
-            : 'Could not save your RSVP. Open the Apps Script Web App URL in a browser — if you see “Access Denied”, redeploy with Who has access: Anyone. See HOSTING.md.',
+          'Could not save your RSVP. Open the Apps Script Web App URL in a browser — if you see “Access Denied”, redeploy with Who has access: Anyone. See HOSTING.md.',
           'error'
         );
         if (submitButton) submitButton.dataset.submitting = '0';
