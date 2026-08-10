@@ -1153,6 +1153,25 @@ body:has(.hero.hero--media-ready) .nav {
   margin: var(--space-md) 0 var(--space-lg);
 }
 
+.travel-nested-heading {
+  font-family: var(--font-sans);
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: normal;
+  text-transform: uppercase;
+  color: var(--taupe);
+  margin: 0 0 var(--space-sm);
+}
+
+.travel-rates-heading {
+  font-family: var(--font-sans);
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: normal;
+  color: var(--taupe);
+  margin: 0 0 var(--space-sm);
+}
+
 .travel-policies-intro {
   margin-bottom: var(--space-sm);
 }
