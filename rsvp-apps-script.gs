@@ -57,7 +57,7 @@ function dinnerLabel_(value) {
   var labels = {
     'prime-beef-filet': 'Prime Beef Filet',
     'braised-short-rib': 'Braised Short Rib',
-    'pan-seared-totoaba': 'Pan-Seared Totoaba'
+    'pan-seared-totoaba': 'Pan Seared Totoaba'
   };
   return labels[value] || value || '';
 }
